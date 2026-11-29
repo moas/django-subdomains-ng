@@ -23,7 +23,7 @@ classifiers = [
 ]
 
 [project.urls]
-Upstream = "https://github.com/tkaemming/django-subdomains"
+Repository = "https://github.com/moas/django-subdomains-ng"
 
 [tool.setuptools.packages.find]
 include = ["subdomains", "subdomains.templatetags"]
