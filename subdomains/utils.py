@@ -32,7 +32,7 @@ def urljoin(domain, path=None, scheme=None):
 
 
 def reverse(viewname, subdomain=None, scheme=None, args=None, kwargs=None,
-        current_app=None, request=None):
+        current_app=None, request=None, *, query=None, fragment=None):
     """
     Reverses a URL from the given parameters, in a similar fashion to
     `django.urls.reverse <https://docs.djangoproject.com/en/5.2/ref/urlresolvers/#reverse>`_.
@@ -45,6 +45,8 @@ def reverse(viewname, subdomain=None, scheme=None, args=None, kwargs=None,
     :param kwargs: named arguments used for URL reversing
     :param current_app: hint for the currently executing application
     :param request: optional request used to return a path for the same origin
+    :param query: optional query parameters passed to Django's reverse
+    :param fragment: optional URL fragment passed to Django's reverse
     """
     urlconf = getattr(settings, 'SUBDOMAIN_URLCONFS', {}).get(subdomain)
     if urlconf is None:
@@ -57,7 +59,7 @@ def reverse(viewname, subdomain=None, scheme=None, args=None, kwargs=None,
         domain = f'{subdomain}.{domain}'
 
     path = django_reverse(viewname, urlconf=urlconf, args=args, kwargs=kwargs,
-        current_app=current_app)
+        current_app=current_app, query=query, fragment=fragment)
 
     if (
         request is not None
