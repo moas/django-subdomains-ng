@@ -21,7 +21,7 @@ def check_subdomain_urlconfs(app_configs, **kwargs):
             ))
             continue
         try:
-            if urlconf is None or urlconf == '':
+            if urlconf is None or urlconf == '' or urlconf == 0:
                 raise ValueError('A URLconf is required.')
             get_resolver(urlconf).url_patterns
         except (ImportError, AttributeError, TypeError, ImproperlyConfigured, ValueError) as exc:

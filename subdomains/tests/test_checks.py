@@ -27,7 +27,7 @@ class SubdomainURLconfChecksTests(SimpleTestCase):
         self.assertIn('subdomains.tests.urls.api', error.msg)
 
     def test_invalid_urlconfs(self):
-        for urlconf in ('subdomains.tests.urls.missing', 'subdomains.tests', None, '', []):
+        for urlconf in ('subdomains.tests.urls.missing', 'subdomains.tests', None, '', 0, []):
             with self.subTest(urlconf=urlconf), override_settings(SUBDOMAIN_URLCONFS={'bad': urlconf}):
                 error = self.errors()[0]
                 self.assertEqual(error.id, 'subdomains.E003')
