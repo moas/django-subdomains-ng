@@ -98,7 +98,5 @@ To build and validate the distributions locally:
     python -m pip install build twine
     python -m build
     python -m twine check --strict dist/*
-    python -m twine upload dist/*
 
-Use a clean ``dist/`` directory before building a release. The upload
-requires PyPI credentials with permission to publish the project.
+Use a clean ``dist/`` directory before building a release.
