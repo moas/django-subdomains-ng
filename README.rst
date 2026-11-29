@@ -90,14 +90,6 @@ workflow. The tag must match the package version. The workflow builds and
 validates the wheel and source distribution, saves them as a GitHub Actions
 artifact, and publishes them to PyPI.
 
-Before the first publication, configure a `PyPI trusted publisher
-<https://docs.pypi.org/trusted-publishers/creating-a-project-through-oidc/>`_
-for project ``django-subdomains-ng``, repository owner ``moas``, repository
-``django-subdomains-ng``, workflow ``release.yml``, and GitHub environment
-``pypi``. If the project already exists, add the publisher in its PyPI settings.
-The workflow must be present in the tagged commit. Existing tags do not trigger
-the updated workflow automatically.
-
 To build and validate the distributions locally:
 
 .. code-block:: bash
