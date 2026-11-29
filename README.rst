@@ -63,6 +63,9 @@ Reversing URLs
     reverse("home", subdomain="api", scheme="https")
     # https://api.example.com/
 
+    reverse("home", subdomain="api", query={"q": "weather alerts"}, fragment="results")
+    # http://api.example.com/?q=weather+alerts#results
+
 .. code-block:: django
 
     {% load subdomainurls %}

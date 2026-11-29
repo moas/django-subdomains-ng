@@ -28,6 +28,29 @@ class ConfiguredBaseDomainTests(SimpleTestCase):
         self.assertEqual(reverse('home'), 'http://example.org/')
         self.assertEqual(reverse('view', subdomain='api'), 'http://api.example.org/view/')
 
+    def test_reverse_with_query_and_fragment(self):
+        query = [('q', 'weather alerts'), ('tag', 'a&b'), ('tag', 'é')]
+        suffix = '?q=weather+alerts&tag=a%26b&tag=%C3%A9#results'
+        request = RequestFactory().get('/', headers={'host': 'api.example.org'})
+        self.assertEqual(
+            reverse('view', subdomain='api', query=query, fragment='results'),
+            'http://api.example.org/view/' + suffix,
+        )
+        self.assertEqual(
+            reverse('view', subdomain='api', scheme='', query=query, fragment='results'),
+            '//api.example.org/view/' + suffix,
+        )
+        self.assertEqual(
+            reverse('view', subdomain='api', request=request, query=query, fragment='results'),
+            '/view/' + suffix,
+        )
+
+    def test_reverse_with_query_mapping(self):
+        self.assertEqual(
+            reverse('view', subdomain='api', query={'q': 'weather alerts'}, fragment='results'),
+            'http://api.example.org/view/?q=weather+alerts#results',
+        )
+
     def test_renders_template_urls_without_sites(self):
         template = Template("{% load subdomainurls %}{% url 'view' subdomain='api' %}")
         self.assertEqual(template.render(Context()), 'http://api.example.org/view/')
